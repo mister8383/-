@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>თევზაობის პროგნოზი V9 • Fishin.ge</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#071321;color:#e9f2ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#173454,#071321 60%);min-height:100vh}
+.wrap{max-width:940px;margin:auto;padding:18px 14px 60px}
+.card{background:#102238e8;border:1px solid #29445e;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 25px #0003}
+h1{font-size:clamp(22px,4vw,32px);margin:0}
+h2{font-size:18px;margin:0 0 12px}
+.muted{color:#9fb5ca;font-size:13px}
+.note{background:#142b41;border:1px solid #4b5661;border-radius:14px;padding:12px;margin-top:14px;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+label{display:block;font-size:12px;color:#bad0e2;margin:0 0 5px}
+select,button{font:inherit}
+select{width:100%;padding:12px;background:#0a1a2d;color:white;border:1px solid #456078;border-radius:11px}
+button{cursor:pointer;border:1px solid #397697;border-radius:12px;background:#173e5b;color:#e8faff;padding:10px 14px}
+button:hover{background:#205575}
+button.danger{background:#4a1d24;border-color:#7f303a;color:#ffd5d5}
+button.danger:hover{background:#61242d}
+button:focus-visible,select:focus-visible{outline:2px solid #63c9ff;outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.big{font-size:42px;font-weight:800;color:#47d6a3}
+.pill{display:inline-block;background:#183f43;color:#6ee7b7;border:1px solid #2b716a;border-radius:100px;padding:6px 12px;font-size:13px;font-weight:700}
+.badge{display:inline-block;background:#0f2842;color:#93c5fd;border:1px solid #335c8a;border-radius:100px;padding:4px 10px;font-size:11px}
+.metric{padding:14px;border:1px solid #29445e;background:#0b1b30;border-radius:14px}
+.metric strong{font-size:20px;display:block;margin-top:6px}
+.metric small{color:#91a8bc;display:block;margin-top:3px}
+.bars{display:flex;gap:3px;height:185px;align-items:end;overflow-x:auto;padding:8px 0 0}
+.barwrap{flex:1;min-width:24px;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:3px}
+.bar{width:76%;min-height:3px;background:#37a9dd;border-radius:5px 5px 0 0;transition:height .25s ease}
+.bar.best{background:#42d5a2}
+.bar.low{background:#475569}
+.barwrap small{font-size:10px;color:#a7bed2}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.top button{text-align:left;min-height:118px}
+.top b{display:block;margin:5px 0}
+.good{color:#4ee0ab}
+.dates{display:flex;overflow-x:auto;gap:8px;padding:4px 0}
+.dates button{min-width:108px}
+.dates button.active{background:#27678b;border-color:#69cafa}
+.saved-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.saved-chip{display:inline-flex;align-items:center;gap:6px;background:#0b1b30;border:1px solid #395570;border-radius:100px;padding:5px 10px;font-size:12px}
+.saved-chip button{padding:2px 7px;border-radius:100px;font-size:11px}
+.inp{background:#0a1a2d;color:white;padding:10px;border:1px solid #456078;border-radius:10px;font:inherit;color-scheme:dark}
+.barwrap{cursor:pointer;border-radius:6px}
+.barwrap.sel{outline:2px solid #63c9ff;outline-offset:1px}
+.barwrap:focus-visible{outline:2px solid #63c9ff}
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.dtable th,.dtable td{border-bottom:1px solid #29445e;padding:6px 8px;text-align:left}
+.dlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ditem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1b30;border:1px solid #29445e;border-radius:10px;padding:6px 10px;font-size:13px}
+.ditem button{padding:2px 8px;font-size:12px}
+.footer{font-size:12px;color:#9fb5ca;line-height:1.7}
+@media(max-width:650px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr}.card{padding:16px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="card">
+    <div class="row">
+      <h1>🎣 თევზაობის პროგნოზი V9</h1>
+      <button id="refreshBtn" type="button">↻ განახლება</button>
+    </div>
+    <p id="status" class="muted" role="status">მონაცემები იტვირთება...</p>
+    <div class="note">
+      ⌚ <b>Solunar + Auto Data:</b> 1–5 <code>FISH</code> ინდექსი ასახავს ასტრონომიული ფანჯრის დონეს (არ არის Casio-ს ოფიციალური ალგორითმი). კომბინირებული ინდექსი იყენებს ნორმალიზებულ წონებს (ჯამი 1.00) და მკაცრად გამიჯნულ წყაროებს: ზღვაზე — Marine, მდინარეზე — Flood + 48 სთ ნალექი, შიდა წყლებზე — Weather + მოდელური ტემპერატურა (~), სურვილის შემთხვევაში გაზომილი მნიშვნელობით. საათობრივი Solunar არ წარმოადგენს Casio-ს ოფიციალურ შეფასებას.
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <h2>ფილტრები</h2>
+      <button id="reset" type="button">გასუფთავება</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="type">წყალსატევის ტიპი</label>
+        <select id="type">
+          <option value="all">ყველა</option>
+          <option value="river">მდინარე</option>
+          <option value="lake">ტბა</option>
+          <option value="reservoir">წყალსაცავი</option>
+          <option value="sea">ზღვა</option>
+        </select>
+      </div>
+      <div>
+        <label for="location">ლოკაცია</label>
+        <select id="location"></select>
+      </div>
+      <div>
+        <label for="species">თევზის სახეობა</label>
+        <select id="species"></select>
+      </div>
+      <div>
+        <label for="date">თარიღი</label>
+        <select id="date"></select>
+      </div>
+    </div>
+    <p class="muted" id="coordinates"></p>
+    <div class="row">
+      <button id="nearby" type="button">📍 ჩემი მდებარეობა • 50 კმ</button>
+      <label for="gpsType" style="margin:0">GPS ადგილის ტიპი</label><select id="gpsType" style="width:auto"><option value="">აირჩიე ტიპი</option><option value="river">მდინარე</option><option value="lake">ტბა</option><option value="reservoir">წყალსაცავი</option><option value="sea">ზღვა</option></select><input id="gpsName" type="text" maxlength="40" placeholder="სახელი (არასავალდებულო)" aria-label="ადგილის სახელი" style="width:190px;background:#0a1a2d;color:white;padding:10px;border:1px solid #456078;border-radius:10px"><button id="saveGps" type="button">💾 GPS წერტილის შენახვა</button>
+      <button id="allLocations" type="button">ყველა ლოკაციის ჩვენება</button>
+      <span class="badge" id="sourceBadge">წყარო: —</span>
+    </div>
+    <p class="muted" id="geoStatus" aria-live="polite">მდებარეობის გაზიარება მხოლოდ თქვენი ნებართვით ხდება.</p>
+    <div id="savedList" class="saved-list"></div><details style="margin-top:12px"><summary>🌡️ წყლის ტემპერატურის ხელით მითითება (არასავალდებულო)</summary><div class="row" style="margin-top:10px"><label for="waterOverride">გაზომილი ტემპერატურა °C</label><input id="waterOverride" type="number" min="-2" max="40" step="0.1" placeholder="მაგ. 12.5" style="width:130px;background:#0a1a2d;color:white;padding:10px;border:1px solid #456078;border-radius:10px"><button id="applyWater" type="button">გამოყენება</button><button id="clearWater" type="button">გაუქმება</button></div><p class="muted" id="waterStatus">თუ გაქვს წყალში გაზომილი ტემპერატურა, მიუთითე. გამოიყენება როგორც კორექცია დღევანდელ მოდელზე და რამდენიმე დღეში თანდათან იკლებს.</p></details>
+  </section>
+
+  <section class="card">
+    <h2>🏆 საუკეთესო 3 ვარიანტი</h2>
+    <p class="muted">რანჟირება ავტომატური ამინდის, მდინარის დინების ტრენდის, ზღვის პირობებისა და Solunar დონის მიხედვით.</p>
+    <div id="top" class="top"></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <div>
+        <h2>აქტივობის დეტალური პროგნოზი</h2>
+        <div id="summary" class="muted"></div>
+      </div>
+      <span class="pill" id="fish">FISH: —</span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div>
+        <div class="big" id="score">—</div>
+        <span class="muted">კომბინირებული ინდექსი / 100 (შეფასებითი, არა ჭერის ალბათობა)</span>
+      </div>
+      <div>
+        <b id="rating">—</b>
+        <div id="phase" class="muted"></div>
+      </div>
+    </div>
+    <p id="windows" class="note"></p>
+    <p id="reasons" class="muted"></p>
+    <p id="advice" class="muted"></p>
+  </section>
+
+  <section class="grid four" id="metrics"></section>
+
+  <section class="card">
+    <h2>24-საათიანი აქტივობის გრაფიკი</h2>
+    <div id="bars" class="bars" aria-label="საათობრივი აქტივობის გრაფიკი"></div>
+    <div id="hourDetail" class="note" aria-live="polite" style="margin-top:8px"></div>
+    <p class="muted">მწვანე სვეტები აღნიშნავს დღის საუკეთესო ფანჯრებს; სვეტზე დაჭერით ქვემოთ ჩანს ამ საათის დეტალები, მათ შორის საათობრივი Solunar 1–5 (საათობრივი ამინდი + წნევის ტრენდი + ტიპის შესაბამისი ფაქტორები + Solunar ტრანზიტი).</p>
+  </section>
+
+  <section class="card">
+    <h2>16-დღიანი პროგნოზი</h2>
+    <div id="days" class="dates"></div>
+  </section>
+
+  <section class="card" id="diaryCard">
+    <h2>📒 თევზაობის დღიური</h2>
+    <p class="muted">ჩაწერე რეალური შედეგი, რომ პროგნოზის ქულა რეალობას შევადაროთ. ჩაწერე ცუდი დღეებიც, თორემ შედარება მიკერძოებული გამოვა. პროგნოზის ქულა ავტომატურად ინახება ყოველ ჯერზე, როცა ადგილს ხსნი (ბოლო წინასწარი პროგნოზი). თუ იმ დღის შენახული პროგნოზი არ არის, ქულა ითვლება იმ დღის რეალური ამინდით და ცალკე ცხრილში ჩანს. სანდო დასკვნისთვის სულ მცირე 20 ჩანაწერია საჭირო.</p>
+    <div class="row" style="justify-content:flex-start">
+      <label for="dDate">თარიღი</label><input id="dDate" class="inp" type="date">
+      <label for="dLoc">ადგილი</label><select id="dLoc" style="width:auto"></select>
+      <label for="dSp">სახეობა</label><select id="dSp" style="width:auto"></select>
+      <label for="dRes">შედეგი</label><select id="dRes" style="width:auto"></select>
+    </div>
+    <div class="row" style="justify-content:flex-start;margin-top:8px">
+      <label for="dBait">სატყუარა</label><input id="dBait" class="inp" type="text" maxlength="40" placeholder="მაგ. ჭია, ვობლერი">
+      <label for="dLevel">წყლის დონე</label><select id="dLevel" style="width:auto"><option value="">არ ვიცი</option><option value="დაბალი">დაბალი</option><option value="ნორმალური">ნორმალური</option><option value="მაღალი">მაღალი</option></select>
+      <label for="dClear">გამჭვირვალობა</label><select id="dClear" style="width:auto"><option value="">არ ვიცი</option><option value="გამჭვირვალე">გამჭვირვალე</option><option value="ოდნავ მღვრიე">ოდნავ მღვრიე</option><option value="მღვრიე">მღვრიე</option></select>
+    </div>
+    <div class="row" style="justify-content:flex-start;margin-top:8px">
+      <label for="dNote">კომენტარი</label><input id="dNote" class="inp" type="text" maxlength="120" placeholder="არასავალდებულო" style="min-width:220px;flex:1">
+      <button id="dAdd" type="button">➕ ჩანაწერის დამატება</button>
+      <button id="dCancel" type="button" hidden>✕ რედაქტირების გაუქმება</button>
+    </div>
+    <p class="muted" id="dStatus" aria-live="polite"></p>
+    <div id="dStats"></div>
+    <div id="dList" class="dlist"></div>
+    <div class="row" style="justify-content:flex-start;margin-top:10px"><button id="dAll" type="button">ყველა ჩანაწერის ჩვენება</button><button id="dExport" type="button">⬇️ დღიურის გადმოწერა (JSON)</button></div>
+  </section>
+
+  <footer class="footer">
+    წყაროები: Open-Meteo Forecast API, Open-Meteo Marine API (მხოლოდ ზღვა), Open-Meteo Flood API (მხოლოდ მდინარე). კეში: 30 წთ. შენახული GPS წერტილები, წყლის ტემპერატურის კორექცია და დღიური ინახება მხოლოდ თქვენს ბრაუზერში (`localStorage`).
+  </footer>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),
+      TZ='Asia/Tbilisi',
+      DAY=86400000,
+      CACHE_TTL=30*60*1000,
+      STORAGE_KEY='fishin_ge_gps_spots_v7';
+
+const raw=[
+['kaparcha','კაპარჭა','river',42.16,41.68,'pike perch mullet crucian carp catfish chub vimba'],
+['gubistskali','გუბისწყალი (სამტრედიასთან)','river',42.17,42.36,'barbel chub nase khramuli crucian carp'],
+['natanebi','ნატანები','river',41.92,41.78,'barbel chub nase trout vimba khramuli'],
+['supsa','სუფსა','river',42.02,41.76,'barbel chub nase vimba khramuli trout'],
+['rioni_poti','რიონი (ფოთი)','river',42.15,41.67,'mullet perch pike catfish carp vimba goby'],
+['rioni_kutaisi','რიონი (ქუთაისი)','river',42.26,42.69,'barbel nase chub khramuli trout vimba'],
+['khobistskali','ხობისწყალი','river',42.31,41.89,'chub barbel nase vimba khramuli pike'],
+['enguri','ენგური','river',42.40,41.58,'trout barbel chub nase khramuli vimba'],
+['tekhuri','ტეხური','river',42.24,42.05,'trout barbel chub nase khramuli'],
+['abasha','აბაშა','river',42.20,42.20,'chub barbel nase vimba khramuli'],
+['tskhenistskali','ცხენისწყალი','river',42.19,42.34,'trout barbel chub nase khramuli'],
+['kvirila','ყვირილა','river',42.11,43.04,'barbel nase chub khramuli trout'],
+['chorokhi','ჭოროხი','river',41.60,41.57,'trout barbel nase mullet chub vimba'],
+['paliastomi','პალიასტომი','lake',42.12,41.73,'pike perch mullet carp crucian catfish goby'],
+['shaori','შაორი','reservoir',42.38,43.03,'carp crucian perch trout chub'],
+['tkibuli','ტყიბული','reservoir',42.33,42.98,'carp crucian perch pike chub'],
+['lajanuri','ლაჯანური','reservoir',42.54,42.75,'trout chub barbel nase khramuli'],
+['vartsikhe','ვარციხე','reservoir',42.15,42.72,'carp crucian perch khramuli chub barbel'],
+['gumati','გუმათი','reservoir',42.31,42.66,'barbel khramuli nase chub carp'],
+['imnati','იმნათის ტბა','lake',42.10,41.72,'pike perch crucian carp'],
+['poti_sea','ფოთი / შავი ზღვა','sea',42.14,41.66,'mullet goby perch'],
+['jandara','ჯანდარა','lake',41.43,45.21,'carp crucian perch catfish pike'],
+['zhinvali','ჟინვალი','reservoir',42.12,44.77,'trout khramuli chub carp perch'],
+['sioni','სიონი','reservoir',42.01,45.01,'carp crucian khramuli perch trout'],
+['tbilisi_sea','თბილისის ზღვა','reservoir',41.74,44.84,'carp crucian khramuli catfish'],
+['mtkvari_tbilisi','მტკვარი (თბილისი)','river',41.69,44.81,'khramuli barbel chub catfish carp nase'],
+['alazani','ალაზანი','river',41.65,46.10,'catfish carp barbel khramuli chub'],
+['tsalka','წალკა','reservoir',41.60,44.08,'crucian carp perch khramuli trout']
+];
+const BASE_LOC=raw.map(x=>({id:x[0],name:x[1],type:x[2],lat:x[3],lon:x[4],pool:x[5].split(' ')}));
+
+const S=[
+['carp','კობრი / საზანი',18,26,22,[.16,.16,.35,.68,.92,1,1,.95,.92,.68,.32,.18],'ცივ წყალში აქტივობა დაბალია; ღრმა მონაკვეთები და მცირე სატყუარა სცადეთ.'],
+['crucian','კარჩხანა',15,25,24,[.18,.2,.48,.78,.95,1,.95,.9,.88,.62,.3,.2],'გაზაფხულსა და ზაფხულში აქტიურია; სიცივეში ნელდება.'],
+['perch','ქორჭილა',10,20,72,[.62,.6,.75,.85,.9,.85,.8,.88,1,1,.82,.66],'ცივ სეზონშიც შეიძლება აქტიურობდეს; მცირე ჯიგი/ბალანსირი.'],
+['pike','ქარიყლაპია',8,18,76,[.65,.62,.78,.85,.88,.78,.72,.8,.96,1,.92,.7],'მტაცებელია; გრილ და ცივ ამინდში ხშირად აქტიურია.'],
+['trout','კალმახი',8,16,70,[.6,.62,.78,.95,1,.95,.85,.85,.95,.92,.75,.62],'სუფთა, ცივ და ჟანგბადიან წყალს ანიჭებს უპირატესობას.'],
+['catfish','ლოქო',20,28,18,[.12,.12,.25,.55,.88,1,1,1,.85,.45,.2,.12],'ზამთარში პასიურია; თბილ ღამეებში იმატებს აქტივობა.'],
+['khramuli','ხრამული',14,22,42,[.35,.35,.58,.82,.95,1,.95,.92,.9,.74,.48,.36],'სტაბილურ დინებაში ქვიან ფსკერზე მოძებნეთ.'],
+['mullet','კეფალი',16,24,28,[.22,.22,.4,.65,.85,.95,1,1,.95,.8,.45,.24],'თბილ სეზონზე აქტიურია; სანაპიროს ტალღა და ქარი გადაამოწმეთ.'],
+['goby','ღორჯო',10,22,55,[.48,.48,.65,.82,.95,1,.95,.95,.95,.85,.65,.5],'ქვიანი ფსკერისა და ნაპირის ზონის თევზია.'],
+['barbel','წვერა',14,22,38,[.3,.32,.55,.8,.95,1,.95,.95,.92,.72,.42,.32],'დინების ქვემოთ ქვიანი ფსკერი სცადეთ.'],
+['chub','ქაშაპი',12,22,50,[.42,.42,.62,.85,.95,1,.95,.95,.95,.82,.55,.44],'თბილ დღეებში მცირე ვობლერზე/ბზრიალაზე აქტიურდება.'],
+['nase','ტობი',10,20,56,[.48,.48,.68,.85,.92,.9,.85,.85,.92,.85,.62,.5],'სუფთა მდინარის მონაკვეთებში მოძებნეთ.'],
+['vimba','ვიმბა',10,19,54,[.45,.48,.75,.95,.9,.72,.65,.7,.88,.92,.68,.48],'გაზაფხულსა და შემოდგომაზე ფსკერული თევზაობა სცადეთ.']
+].map(x=>({id:x[0],name:x[1],min:x[2],max:x[3],winter:x[4],monthly:x[5],advice:x[6]}));
+
+const WATER_KEY='fishin_ge_water_adj_v1',DIARY_KEY='fishin_ge_diary_v1',FC_KEY='fishin_ge_forecast_v1';
+function loadForecast(){
+  try{
+    const o=JSON.parse(localStorage.getItem(FC_KEY)||'{}');
+    if(!o||typeof o!=='object'||Array.isArray(o))return {};
+    const cut=new Date(Date.now()-60*DAY).toISOString().slice(0,10);
+    for(const id of Object.keys(o)){
+      const m=o[id];
+      if(!m||typeof m!=='object'){delete o[id];continue}
+      for(const d of Object.keys(m))if(d<cut||!m[d]||typeof m[d].s!=='object')delete m[d];
+    }
+    return o;
+  }catch{return {}}
+}
+let fcTimer=null;
+function persistForecast(){clearTimeout(fcTimer);fcTimer=setTimeout(()=>{try{localStorage.setItem(FC_KEY,JSON.stringify(state.forecast))}catch{}},1200)}
+function loadWater(){
+  try{
+    const o=JSON.parse(localStorage.getItem(WATER_KEY)||'{}');
+    return new Map(Object.entries(o||{}).filter(([k,v])=>v&&Number.isFinite(v.delta)&&Number.isFinite(v.measured)&&typeof v.date==='string'));
+  }catch{return new Map()}
+}
+function persistWater(){try{localStorage.setItem(WATER_KEY,JSON.stringify(Object.fromEntries(state.waterOverrides)))}catch{}}
+function loadDiary(){
+  try{
+    const a=JSON.parse(localStorage.getItem(DIARY_KEY)||'[]');
+    return Array.isArray(a)?a.filter(e=>e&&typeof e.id==='string'&&typeof e.date==='string'&&Number.isFinite(e.result)):[];
+  }catch{return[]}
+}
+function persistDiary(){try{localStorage.setItem(DIARY_KEY,JSON.stringify(state.diary.slice(-500)))}catch{}}
+function loadSaved(){
+  try{
+    const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&Number.isFinite(x.lat)&&Number.isFinite(x.lon)):[];
+  }catch{return[]}
+}
+function persistSaved(list){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(list))}catch{}}
+
+const state={
+  loc:'all',type:'all',sp:'all',day:0,
+  savedSpots:loadSaved(),
+  weather:new Map(),marine:new Map(),flood:new Map(),
+  request:0,nearbyCenter:null,radiusKm:50,waterOverrides:loadWater(),diary:loadDiary(),forecast:loadForecast()
+};
+const allLocs=()=>[...BASE_LOC,...state.savedSpots];
+const reference={id:'all',name:'საქართველო (ზოგადი)',lat:41.715,lon:44.827,type:'lake',pool:S.map(s=>s.id)};
+const active=()=>allLocs().find(x=>x.id===state.loc)||reference;
+
+const dates=Array.from({length:16},(_,i)=>{
+  const now=new Date(),ge=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  const [y,m,d]=ge.split('-').map(Number);
+  return new Date(Date.UTC(y,m-1,d+i));
+});
+const key=d=>d.toISOString().slice(0,10);
+const dateOf=i=>i>=0&&dates[i]?dates[i]:new Date(dates[0].getTime()+i*DAY);
+const dateLabel=d=>new Intl.DateTimeFormat('ka-GE',{day:'numeric',month:'short',timeZone:'UTC'}).format(d);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const leadK=i=>i<=3?1:clamp(1-(i-3)*.08,.3,1); // weather-factor weight by forecast lead (days)
+const confLabel=i=>i<=3?'მაღალი':i<=7?'საშუალო':'დაბალი';
+const rad=Math.PI/180;
+const dirLabel=deg=>typeof deg==='number'?['ჩ','ჩ-ა','ა','ს-ა','ს','ს-დ','დ','ჩ-დ'][Math.round(((deg%360)+360)%360/45)%8]:'—';
+
+const SYN=29.53058867,wrapPi=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function moonPos(t){
+  const jd=t.getTime()/DAY+2440587.5,D=jd-2451545;
+  const L=(218.316+13.176396*D)*rad,M=(134.963+13.064993*D)*rad,F=(93.272+13.229350*D)*rad;
+  const Dm=(297.850+12.190749*D)*rad,Ms=(357.529+.98560028*D)*rad;
+  const lon=L+(6.289*Math.sin(M)-1.274*Math.sin(M-2*Dm)+.658*Math.sin(2*Dm)+.214*Math.sin(2*M)-.186*Math.sin(Ms)-.114*Math.sin(2*F))*rad;
+  const lat=(5.128*Math.sin(F)+.281*Math.sin(M+F)+.278*Math.sin(M-F)+.173*Math.sin(2*Dm-F))*rad,eps=23.4397*rad;
+  const ra=Math.atan2(Math.sin(lon)*Math.cos(eps)-Math.tan(lat)*Math.sin(eps),Math.cos(lon));
+  const dec=Math.asin(Math.sin(lat)*Math.cos(eps)+Math.cos(lat)*Math.sin(eps)*Math.sin(lon));
+  const gmst=(280.46061837+360.98564736629*D)*rad;
+  return {ra,dec,gmst,lon};
+}
+function sunLon(ms){
+  const D=ms/DAY+2440587.5-2451545,g=(357.528+.9856003*D)*rad;
+  return (280.460+.9856474*D+1.915*Math.sin(g)+.020*Math.sin(2*g))*rad;
+}
+function moonState(ms,loc){
+  const p=moonPos(new Date(ms)),H=wrapPi(p.gmst+loc.lon*rad-p.ra),phi=loc.lat*rad;
+  const alt=Math.asin(Math.sin(phi)*Math.sin(p.dec)+Math.cos(phi)*Math.cos(p.dec)*Math.cos(H));
+  return {H,alt,lon:p.lon};
+}
+// f(lo)<0<=f(hi) -> time of the zero crossing
+function bisect(f,lo,hi){for(let n=0;n<18;n++){const mid=(lo+hi)/2;if(f(mid)<0)lo=mid;else hi=mid}return (lo+hi)/2}
+const moonCache=new Map();
+function moonInfo(d,loc){
+  const ck=`${d.getTime()}|${loc.lat.toFixed(3)},${loc.lon.toFixed(3)}`;
+  if(moonCache.has(ck))return moonCache.get(ck);
+  const r=moonInfoCalc(d,loc);
+  if(moonCache.size>600)moonCache.clear();
+  moonCache.set(ck,r);return r;
+}
+function moonInfoCalc(d,loc){
+  const midnight=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-4*3600000; // Tbilisi = UTC+4
+  const noon=midnight+12*3600000;
+  // True Moon-Sun elongation (not the mean-synodic epoch): age/illumination follow the real phase.
+  const elong=((moonState(noon,loc).lon-sunLon(noon))%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  const age=elong/(2*Math.PI)*SYN;
+  const illumination=(1-Math.cos(elong))/2;
+  const dist=Math.min(age,SYN-age,Math.abs(age-SYN/2));
+  const phaseScore=clamp(1-dist/8,.2,1);
+  const N=288,STEP=300000,st=[];
+  for(let k=0;k<=N;k++)st.push(moonState(midnight+k*STEP,loc));
+  const events=[];
+  // Major periods: upper/lower meridian transit.
+  for(const [target,kind] of [[0,'ზედა ტრანზიტი'],[Math.PI,'ქვედა ტრანზიტი']]){
+    for(let k=1;k<=N;k++){
+      const a=wrapPi(st[k-1].H-target),b=wrapPi(st[k].H-target);
+      if(a<=0&&b>=0&&b-a<.2){
+        const t=bisect(x=>wrapPi(moonState(x,loc).H-target),midnight+(k-1)*STEP,midnight+k*STEP);
+        events.push({time:t,kind,major:true});
+      }
+    }
+  }
+  // Minor periods: real moonrise / moonset (apparent horizon incl. refraction, parallax, semi-diameter: h0 = +0.125 deg).
+  const h0=.125*rad;
+  for(let k=1;k<=N;k++){
+    const a=st[k-1].alt-h0,b=st[k].alt-h0,lo=midnight+(k-1)*STEP,hi=midnight+k*STEP;
+    if(a<0&&b>=0)events.push({time:bisect(x=>moonState(x,loc).alt-h0,lo,hi),kind:'მთვარის ამოსვლა',major:false});
+    else if(a>=0&&b<0)events.push({time:bisect(x=>-(moonState(x,loc).alt-h0),lo,hi),kind:'მთვარის ჩასვლა',major:false});
+  }
+  const fmt=t=>new Intl.DateTimeFormat('ka-GE',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ}).format(new Date(t));
+  const phase=age<1.8||age>27.7?'ახალი მთვარე':age<6?'მზარდი ნამგალი':age<9?'პირველი მეოთხედი':age<13.5?'მზარდი მთვარე':age<16?'სავსე მთვარე':age<21?'კლებადი მთვარე':age<24?'ბოლო მეოთხედი':'კლებადი ნამგალი';
+  return {age,illumination,phase,phaseScore,events:events.sort((a,b)=>a.time-b.time),fish:clamp(Math.round(1+4*phaseScore),1,5),fmt};
+}
+
+const cacheKey=loc=>`${loc.lat.toFixed(3)},${loc.lon.toFixed(3)}`;
+async function fetchJson(url,timeoutMs=8500){
+  const ctrl=new AbortController();
+  const id=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const r=await fetch(url,{signal:ctrl.signal});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    return await r.json();
+  }finally{clearTimeout(id)}
+}
+async function weatherFor(loc,force=false){
+  const id=cacheKey(loc),cached=state.weather.get(id);
+  if(!force&&cached&&Date.now()-cached.ts<CACHE_TTL)return cached.data;
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation&daily=sunrise,sunset&past_days=5&forecast_days=16&timezone=Asia%2FTbilisi`;
+  try{const data=await fetchJson(url);state.weather.set(id,{ts:Date.now(),data});return data}
+  catch{if(!cached)state.weather.set(id,{ts:Date.now(),data:null});return cached?.data||null}
+}
+async function marineFor(loc,force=false){
+  if(loc.type!=='sea')return null;
+  const id=cacheKey(loc),cached=state.marine.get(id);
+  if(!force&&cached&&Date.now()-cached.ts<CACHE_TTL)return cached.data;
+  const url=`https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&hourly=sea_surface_temperature,wave_height,wave_period&past_days=5&forecast_days=16&timezone=Asia%2FTbilisi`;
+  try{const data=await fetchJson(url);state.marine.set(id,{ts:Date.now(),data});return data}
+  catch{if(!cached)state.marine.set(id,{ts:Date.now(),data:null});return cached?.data||null}
+}
+async function floodFor(loc,force=false){
+  if(loc.type!=='river')return null;
+  const id=cacheKey(loc),cached=state.flood.get(id);
+  if(!force&&cached&&Date.now()-cached.ts<CACHE_TTL)return cached.data;
+  const url=`https://flood-api.open-meteo.com/v1/flood?latitude=${loc.lat}&longitude=${loc.lon}&daily=river_discharge&past_days=5&forecast_days=16`;
+  try{const data=await fetchJson(url);state.flood.set(id,{ts:Date.now(),data});return data}
+  catch{if(!cached)state.flood.set(id,{ts:Date.now(),data:null});return cached?.data||null}
+}
+
+function floodTrend(loc,i){
+ if(loc.type!=='river')return null;
+ const f=state.flood.get(cacheKey(loc))?.data?.daily;
+ const arr=f?.river_discharge,days=f?.time;
+ if(!Array.isArray(arr)||!Array.isArray(days))return null;
+ const ix=days.indexOf(key(dateOf(i)));if(ix<0)return null;
+ const cur=arr[ix];if(typeof cur!=='number'||cur<=0)return null;
+ const prev=ix>0?arr[ix-1]:null;
+ // Only adjacent forecast days are compared, not a future-centered average or historical normal.
+ const deltaPct=typeof prev==='number'&&prev>0?100*(cur-prev)/prev:null;
+ return {discharge:cur,deltaPct};
+}
+function activeOverride(loc){
+  const k=cacheKey(loc),o=state.waterOverrides.get(k);
+  if(!o)return null;
+  const age=Math.round((Date.parse(key(dates[0]))-Date.parse(o.date))/DAY);
+  if(!Number.isFinite(age)||age<0||age>3){state.waterOverrides.delete(k);persistWater();return null}
+  return {...o,age};
+}
+function hourlyAt(loc,i,hr){
+  const wObj=state.weather.get(cacheKey(loc))?.data;
+  if(!wObj?.hourly)return null;
+  const iso=key(dateOf(i)),h=wObj.hourly,hh=String(hr).padStart(2,'0')+':00';
+  const idx=h.time.findIndex(x=>x.startsWith(iso)&&x.endsWith(hh));
+  if(idx<0)return null;
+  const val=(name,j=idx)=>typeof h[name]?.[j]==='number'?h[name][j]:null;
+  const temp=val('temperature_2m'),press=val('pressure_msl')??val('surface_pressure'),wind=val('wind_speed_10m');
+  if(temp===null||press===null||wind===null)return null;
+
+  const p6=val('pressure_msl',Math.max(0,idx-6))??val('surface_pressure',Math.max(0,idx-6));
+  const p12=val('pressure_msl',Math.max(0,idx-12))??val('surface_pressure',Math.max(0,idx-12));
+  const trend6=p6===null?null:(press-p6)*.750062;
+  const trend12=p12===null?null:(press-p12)*.750062;
+
+  let rain48=0;
+  for(let j=Math.max(0,idx-47);j<=idx;j++){const rv=val('precipitation',j);if(rv!==null)rain48+=rv}
+
+  const marine=loc.type==='sea'?state.marine.get(cacheKey(loc))?.data:null;
+  const mi=marine?.hourly?.time?.findIndex(x=>x.startsWith(iso)&&x.endsWith(hh))??-1;
+  const sst=mi>=0?marine?.hourly?.sea_surface_temperature?.[mi]:null;
+  const wave=mi>=0?marine?.hourly?.wave_height?.[mi]:null;
+  const wavePeriod=mi>=0?marine?.hourly?.wave_period?.[mi]:null;
+
+  const recent=[];
+  for(let j=Math.max(0,idx-24*5);j<=idx;j+=3){const t=val('temperature_2m',j);if(t!==null)recent.push(t)}
+  const avg=recent.length?recent.reduce((a,b)=>a+b,0)/recent.length:temp;
+  const elevOffset=loc.type==='reservoir'?-1.5:loc.type==='river'?-0.6:0;
+  const ov=activeOverride(loc);
+  const modelWater=typeof sst==='number'?sst:clamp(avg*.72+4+elevOffset,0,32);
+  // Manual measurement is a correction (measured − model for today) that fades with lead time.
+  const useOv=!!ov&&i>=0;
+  const adj=useOv?ov.delta*Math.exp(-(i+ov.age)/5):0;
+  const water=useOv?clamp(modelWater+adj,-2,40):modelWater;
+
+  const fl=floodTrend(loc,i);
+
+  return {
+    temp,pressure:press*.750062,trend6,trend12,
+    wind:wind/3.6,windDir:val('wind_direction_10m'),cloud:val('cloud_cover'),
+    water,waterReal:typeof sst==='number',waterAdj:useOv?adj:null,rain48,
+    wave:typeof wave==='number'?wave:null,
+    wavePeriod:typeof wavePeriod==='number'?wavePeriod:null,
+    discharge:fl?.discharge??null,
+    floodDeltaPct:fl?.deltaPct??null,
+    sunrise:wObj.daily?.sunrise?.[(wObj.daily?.time||[]).indexOf(iso)]?.slice(11,16)||'—',
+    sunset:wObj.daily?.sunset?.[(wObj.daily?.time||[]).indexOf(iso)]?.slice(11,16)||'—',
+    ts:state.weather.get(cacheKey(loc))?.ts||null
+  };
+}
+const dayWeather=(loc,i)=>hourlyAt(loc,i,12);
+
+function calcScore(sp,w,m,i,loc,hr=12){
+  if(!w)return null;
+  const month=dateOf(i).getUTCMonth(),t=w.water;
+  const ts=t<sp.min?clamp(1-(sp.min-t)/12,.15,1):t>sp.max?clamp(1-(t-sp.max)/12,.2,1):1;
+  const change=Math.max(Math.abs(w.trend12??0)*.65,Math.abs(w.trend6??0));
+  const ps=change<1.2?1:change<2.6?.84:.62;
+  const ws=w.wind>10?.42:w.wind>7?.68:w.wind>4?.88:1;
+
+  let rainScore=1;
+  if(loc.type==='river'){
+    if(typeof w.floodDeltaPct==='number'){
+      rainScore=w.floodDeltaPct>50?.65:w.floodDeltaPct>25?.84:w.floodDeltaPct< -40?.85:1;
+    }else{
+      rainScore=w.rain48>35?.72:w.rain48>18?.86:1;
+    }
+  }else{
+    rainScore=w.rain48>45?.78:w.rain48>20?.9:1;
+  }
+
+  const waveScore=loc.type==='sea'&&typeof w.wave==='number'
+    ?(w.wave>1.8?.45:w.wave>1.1?.72:w.wave>0.6?.9:1):1;
+
+  const k=leadK(i);
+  // Far-range weather is unreliable: pull each factor toward its typical value (not toward the ideal 1.0).
+  const mix=(s,typ)=>typ+(s-typ)*k;
+  // Normalized weights summing to 1.00.
+  const base=
+    sp.monthly[month]*.34+
+    ts*.26+
+    m.phaseScore*.12+
+    mix(ps,.92)*.10+
+    mix(ws,.88)*.08+
+    mix(rainScore,.94)*.05+
+    mix(waveScore,loc.type==='sea'?.9:1)*.05;
+
+  const solar=(hr>=5&&hr<=8)||(hr>=17&&hr<=20)?1.06:1;
+  let x=Math.round(100*base*solar);
+  if([11,0,1].includes(month))x=Math.min(x,sp.winter);
+  return clamp(x,6,96);
+}
+
+// Save today's forecast for every upcoming date, so a diary entry can later be compared with the forecast that was really shown.
+// Rule: the latest forecast issued BEFORE the target day is kept; a same-day (lead 0) snapshot is written once and never overwritten (no hindsight).
+function snapshotForecast(loc){
+  const issued=key(dates[0]);let any=false;
+  for(let i=0;i<dates.length;i++){
+    const w=dayWeather(loc,i);if(!w)continue;
+    const dk=key(dates[i]),slot=(state.forecast[loc.id]??={}),cur=slot[dk];
+    if(cur&&i===0)continue;               // lead 0: keep the first snapshot of that day, or an earlier pre-day forecast
+    const m=moonInfo(dates[i],loc),sc={};
+    for(const sp of S)sc[sp.id]=calcScore(sp,w,m,i,loc,12);
+    slot[dk]={iss:issued,lead:i,s:sc};any=true;
+  }
+  if(any)persistForecast();
+}
+
+function chosenSpecies(loc,i,w,m){
+  if(state.sp!=='all')return S.find(s=>s.id===state.sp)||S[0];
+  const list=loc.pool?.length?loc.pool:S.map(s=>s.id);
+  const candidates=list.map(id=>S.find(s=>s.id===id)).filter(Boolean);
+  return candidates.sort((a,b)=>(calcScore(b,w,m,i,loc)??-1)-(calcScore(a,w,m,i,loc)??-1))[0]||S[0];
+}
+
+function distanceKm(a,b){
+  const R=6371,p1=a.lat*rad,p2=b.lat*rad,dp=(b.lat-a.lat)*rad,dl=(b.lon-a.lon)*rad;
+  const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2*R*Math.asin(Math.sqrt(clamp(h,0,1)));
+}
+const eligible=()=>allLocs().filter(l=>(state.type==='all'||l.type===state.type)&&(!state.nearbyCenter||distanceKm(state.nearbyCenter,l)<=state.radiusKm));
+
+let editingId=null;
+function renderSaved(){
+  const box=$('savedList');
+  if(!state.savedSpots.length){box.textContent='';return}
+  const mkBtn=(txt,title,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;b.setAttribute('aria-label',title);if(cls)b.className=cls;b.addEventListener('click',fn);return b};
+  box.replaceChildren(...state.savedSpots.map(spot=>{
+    const chip=document.createElement('span');chip.className='saved-chip';
+    if(editingId===spot.id){
+      const inp=document.createElement('input');inp.type='text';inp.maxLength=40;inp.value=spot.name;inp.setAttribute('aria-label','ადგილის სახელი');
+      inp.style.cssText='width:170px;background:#0a1a2d;color:white;padding:6px 8px;border:1px solid #456078;border-radius:10px';
+      const commit=()=>{const v=inp.value.trim().slice(0,40);if(v)spot.name=v;editingId=null;persistSaved(state.savedSpots);renderSaved();fill();refresh()};
+      const cancel=()=>{editingId=null;renderSaved()};
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter')commit();else if(e.key==='Escape')cancel()});
+      chip.append(inp,mkBtn('✓','შენახვა',commit),mkBtn('✕','გაუქმება',cancel));
+      setTimeout(()=>{inp.focus();inp.select()},0);
+      return chip;
+    }
+    const go=mkBtn(`★ ${spot.name}`,'ამ ადგილის არჩევა',()=>{state.loc=spot.id;fill();refresh()});
+    const ed=mkBtn('✎','სახელის შეცვლა',()=>{editingId=spot.id;renderSaved()});
+    const del=mkBtn('×','წაშლა',()=>{
+      state.savedSpots=state.savedSpots.filter(x=>x.id!==spot.id);
+      persistSaved(state.savedSpots);
+      if(state.loc===spot.id)state.loc='all';
+      if(editingId===spot.id)editingId=null;
+      renderSaved();fill();refresh();
+    },'danger');
+    chip.append(go,ed,del);return chip;
+  }));
+}
+
+function fill(){
+  const allowed=eligible();
+  $('location').replaceChildren(new Option('ყველა','all'),...allowed.map(l=>new Option(l.saved?`★ ${l.name}`:l.name,l.id)));
+  if(!allowed.some(l=>l.id===state.loc))state.loc='all';
+  $('location').value=state.loc;
+  $('species').replaceChildren(new Option('ყველა (საუკეთესო არჩევანი)','all'),...S.map(s=>new Option(s.name,s.id)));
+  $('species').value=state.sp;
+  $('date').replaceChildren(...dates.map((d,i)=>new Option((i===0?'დღეს — ':i===1?'ხვალ — ':'')+dateLabel(d),String(i))));
+  $('date').value=String(state.day);
+  fillDiary();
+}
+
+function sourceLabel(loc,w){
+  if(!w)return 'წყარო: მიუწვდომელი';
+  const parts=['Weather'];
+  if(loc.type==='sea'&&w.waterReal)parts.push('Marine');
+  if(loc.type==='river'&&typeof w.discharge==='number')parts.push('Flood');
+  return `წყარო: ${parts.join(' + ')} ${typeof w.waterAdj==='number'?'(ავტო + ხელით კორექცია)':'(ავტო)'}`;
+}
+
+function show(){
+  const loc=active(),i=state.day,w=dayWeather(loc,i),m=moonInfo(dates[i],loc),sp=chosenSpecies(loc,i,w,m),s=calcScore(sp,w,m,i,loc,12);
+  $('coordinates').textContent=`კოორდინატები: ${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}`;
+  $('sourceBadge').textContent=sourceLabel(loc,w);
+  $('summary').textContent=`${loc.name} • ${sp.name} • ${dateLabel(dates[i])}`;
+  $('score').textContent=s===null?'—':`${s}/100`;
+  $('rating').textContent=s===null?'ამინდის მონაცემები მიუწვდომელია':s>=65?'მაღალი აქტივობა':s>=40?'საშუალო აქტივობა':'დაბალი აქტივობა';
+  if(s!==null)$('rating').textContent+=` • პროგნოზის სანდოობა: ${confLabel(i)}`;
+  $('fish').textContent=`⌚ FISH: ${'🐟'.repeat(m.fish)} (${m.fish}/5)`;
+  $('phase').textContent=`${m.phase} • ასაკი ${m.age.toFixed(1)} დღე • განათება ${Math.round(m.illumination*100)}%`;
+  $('windows').textContent=m.events.length?m.events.map(e=>`${e.major?'მაჟორული':'მინორული'} ${m.fmt(e.time)} (${e.kind})`).join(' • '):'ამ დღისთვის ტრანზიტის დრო ვერ განისაზღვრა';
+
+  const reasons=[];
+  if(w){
+    if(typeof w.trend6==='number')reasons.push(`წნევა 6სთ: ${w.trend6>=0?'+':''}${w.trend6.toFixed(1)} mmHg`);
+    reasons.push(`ქარი: ${w.wind.toFixed(1)} მ/წმ (${dirLabel(w.windDir)})`);
+    if(loc.type==='river'&&typeof w.floodDeltaPct==='number')reasons.push(`ხარჯის ცვლილება წინა დღესთან: ${w.floodDeltaPct>=0?'+':''}${w.floodDeltaPct.toFixed(0)}%`);
+    else if(loc.type==='river')reasons.push(`48სთ ნალექი: ${w.rain48.toFixed(1)} მმ`);
+    if(loc.type==='sea'&&typeof w.wave==='number')reasons.push(`ტალღა: ${w.wave.toFixed(1)} მ`);
+  }
+  $('reasons').textContent=reasons.length?`ფაქტორები: ${reasons.join(' • ')}`:'';
+  $('advice').textContent=sp.advice;
+
+  const items=[
+    ['ჰაერის ტემპ.',w?`${w.temp.toFixed(1)}°C`:'—','12:00 • Open-Meteo'],
+    ['წყლის ტემპ.',w?`${w.water.toFixed(1)}°C`:'—',w?.waterAdj!=null?`მოდელი + ხელით კორექცია ${w.waterAdj>=0?'+':''}${w.waterAdj.toFixed(1)}°`:loc.type==='sea'&&w?.waterReal?'ზღვის SST (მოდელი)':'შეფასებითი (~)'],
+    ['წნევა',w?`${w.pressure.toFixed(0)} mmHg`:'—',w?.trend6==null?'—':`6სთ: ${w.trend6>=0?'+':''}${w.trend6.toFixed(1)} • 12სთ: ${w.trend12>=0?'+':''}${w.trend12.toFixed(1)}`],
+    ['ქარი',w?`${w.wind.toFixed(1)} მ/წმ`:'—',`მიმართულება: ${dirLabel(w?.windDir)}`],
+    ['მდინარის ხარჯი',loc.type==='river'&&typeof w?.discharge==='number'?`${w.discharge.toFixed(0)} მ³/წმ`:'—',loc.type==='river'&&typeof w?.floodDeltaPct==='number'?`წინა დღესთან: ${w.floodDeltaPct>=0?'+':''}${w.floodDeltaPct.toFixed(0)}%`:(loc.type==='river'?`48სთ ნალექი: ${(w?.rain48??0).toFixed(1)} მმ`:'არა-მდინარე')],
+    ['მზე',w?`${w.sunrise} / ${w.sunset}`:'—','ამოსვლა / ჩასვლა'],
+    ['ტალღა',loc.type==='sea'&&typeof w?.wave==='number'?`${w.wave.toFixed(1)} მ`:'—',loc.type==='sea'&&typeof w?.wavePeriod==='number'?`პერიოდი: ${w.wavePeriod.toFixed(0)} წმ`:'მხოლოდ ზღვა'],
+    ['მთვარის ფაზა',`${Math.round(m.illumination*100)}%`,m.phase]
+  ];
+  $('metrics').replaceChildren(...items.map(([title,value,sub])=>{
+    const el=document.createElement('div');el.className='metric';
+    const a=document.createElement('small');a.textContent=title;
+    const b=document.createElement('strong');b.textContent=value;
+    const c=document.createElement('small');c.textContent=sub;
+    el.append(a,b,c);return el;
+  }));
+
+  const hourlyScores=Array.from({length:24},(_,hr)=>{
+    const hw=hourlyAt(loc,i,hr);
+    const mid=Date.UTC(dates[i].getUTCFullYear(),dates[i].getUTCMonth(),dates[i].getUTCDate())-4*3600000+hr*3600000;
+    const bump=Math.max(0,...m.events.map(e=>{const d=Math.abs(e.time-mid)/3600000;return (e.major?1:.65)*Math.exp(-d*d/2.2)}));
+    const base=hw?calcScore(sp,hw,m,i,loc,hr):null;
+    if(base===null)return {hr,v:0,ok:false};
+    const v=clamp(Math.round(base*(.82+.24*bump)),6,96);
+    return {hr,v,ok:true,bump,hw,fish:clamp(Math.round(m.fish*(.55+.45*bump)),1,5)};
+  });
+  const maxHr=Math.max(...hourlyScores.map(x=>x.v));
+  const hh2=n=>String(n).padStart(2,'0');
+  const detailFor=x=>{
+    if(!x.ok)return `${hh2(x.hr)}:00 • მონაცემები არ არის`;
+    const parts=[`${hh2(x.hr)}:00`,`${x.v}/100`,`Solunar ${x.fish}/5${x.bump>.6?' (ფანჯრის სიახლოვე)':''}`,`ქარი ${x.hw.wind.toFixed(1)} მ/წმ`];
+    if(typeof x.hw.trend6==='number')parts.push(`წნევა 6სთ: ${x.hw.trend6>=0?'+':''}${x.hw.trend6.toFixed(1)} mmHg`);
+    parts.push(`ჰაერი ${x.hw.temp.toFixed(1)}°C`);
+    return parts.join(' • ');
+  };
+  const bestX=hourlyScores.find(x=>x.ok&&x.v===maxHr)||hourlyScores[0];
+  const wraps=[];
+  const pick=(x,el)=>{wraps.forEach(w=>w.classList.remove('sel'));el.classList.add('sel');$('hourDetail').textContent=detailFor(x)};
+  $('bars').replaceChildren(...hourlyScores.map(x=>{
+    const el=document.createElement('div');el.className='barwrap';el.tabIndex=0;el.setAttribute('role','button');
+    el.setAttribute('aria-label',detailFor(x));
+    const num=document.createElement('small');num.textContent=x.ok?x.v:'—';
+    const bar=document.createElement('div');
+    bar.className='bar'+(x.ok&&x.v>=maxHr-5?' best':(x.ok&&x.v<35?' low':''));
+    bar.style.height=`${x.v}%`;
+    const lbl=document.createElement('small');lbl.textContent=hh2(x.hr);el.title=detailFor(x);
+    el.append(num,bar,lbl);wraps.push(el);
+    el.addEventListener('click',()=>pick(x,el));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(x,el)}});
+    return el;
+  }));
+  pick(bestX,wraps[hourlyScores.indexOf(bestX)]);
+
+  $('days').replaceChildren(...dates.map((d,j)=>{
+    const b=document.createElement('button');b.type='button';b.className=j===i?'active':'';
+    const mm=moonInfo(d,loc),ww=dayWeather(loc,j),ss=chosenSpecies(loc,j,ww,mm),n=calcScore(ss,ww,mm,j,loc,12);
+    b.textContent=`${dateLabel(d)} · ${n===null?'—':n+'/100'}`;
+    b.addEventListener('click',()=>{state.day=j;$('date').value=String(j);show();top3()});
+    return b;
+  }));
+
+  const updTime=w?.ts?new Intl.DateTimeFormat('ka-GE',{hour:'2-digit',minute:'2-digit',timeZone:TZ}).format(new Date(w.ts)):'';
+  $('status').textContent=w?`● განახლებულია (${updTime}): ${loc.name}`:'⚠ ამინდის API მიუწვდომელია.';
+}
+
+async function top3(force=false){
+  const request=++state.request;
+  const list=eligible();
+  $('top').textContent='ლოკაციების მონაცემები იტვირთება...';
+  const results=[];
+  const queue=[...list];
+  async function worker(){
+    while(queue.length){
+      const loc=queue.shift();
+      await Promise.all([weatherFor(loc,force),marineFor(loc,force),floodFor(loc,force)]);
+      if(request!==state.request)return;
+      snapshotForecast(loc);
+      const w=dayWeather(loc,state.day),m=moonInfo(dates[state.day],loc);
+      if(!w)continue;
+      const pool=state.sp==='all'?loc.pool:[state.sp];
+      for(const id of pool){
+        if(!loc.pool.includes(id))continue;
+        const sp=S.find(s=>s.id===id);
+        if(sp)results.push({loc,sp,n:calcScore(sp,w,m,state.day,loc,12),m});
+      }
+    }
+  }
+  await Promise.all(Array.from({length:5},worker));
+  if(request!==state.request)return;
+  results.sort((a,b)=>b.n-a.n);
+  const selected=[];
+  for(const x of results){
+    if(!selected.some(y=>y.loc.id===x.loc.id))selected.push(x);
+    if(selected.length===3)break;
+  }
+  $('top').replaceChildren(...selected.map((x,i)=>{
+    const b=document.createElement('button');b.type='button';
+    const title=document.createElement('b');title.textContent=`${['🥇','🥈','🥉'][i]} ${x.loc.name}`;
+    const sp=document.createElement('div');sp.textContent=`${x.sp.name} • ${'🐟'.repeat(x.m.fish)}`;
+    const n=document.createElement('strong');n.className='good';n.textContent=`${x.n}/100`;
+    b.append(title,sp,n);
+    b.addEventListener('click',async()=>{state.loc=x.loc.id;state.sp=x.sp.id;fill();await refresh(false);window.scrollTo({top:0,behavior:'smooth'})});
+    return b;
+  }));
+  if(!selected.length)$('top').textContent='შედარება ვერ შესრულდა: ამინდის მონაცემები მიუწვდომელია.';
+}
+
+
+// ---------- Fishing diary: compare the stored forecast score with real results ----------
+const RES=['არაფერი','ცოტა','კარგი','ძალიან კარგი'];
+const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+let editingDiary=null,showAllDiary=false;
+function rankAvg(arr){
+  const idx=arr.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=new Array(arr.length);
+  let k=0;
+  while(k<idx.length){let j=k;while(j+1<idx.length&&idx[j+1][0]===idx[k][0])j++;const avg=(k+j)/2+1;for(let q=k;q<=j;q++)r[idx[q][1]]=avg;k=j+1}
+  return r;
+}
+function pearson(xs,ys){
+  const n=xs.length;if(n<3)return null;
+  const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0,syy=0;
+  for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;syy+=(ys[i]-my)**2}
+  return sxx>0&&syy>0?sxy/Math.sqrt(sxx*syy):null;
+}
+const spearman=pts=>pearson(rankAvg(pts.map(p=>p[0])),rankAvg(pts.map(p=>p[1])));
+function wilson(k,n){const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return [Math.max(0,(c-h)/d),Math.min(1,(c+h)/d)]}
+
+function buildStats(group,title,note){
+  const box=mk('div');box.append(mk('b',title));
+  if(note)box.append(mk('p',note,'muted'));
+  const buckets=[['დაბალი (<40)',e=>e.score<40],['საშუალო (40–64)',e=>e.score>=40&&e.score<65],['მაღალი (65+)',e=>e.score>=65]];
+  const table=mk('table',null,'dtable'),head=mk('tr');
+  ['ქულის დონე','ჩანაწერი','საშ. შედეგი (0–3)','კარგი დღეები (≥2) და 95% ინტერვალი'].forEach(t=>head.append(mk('th',t)));
+  table.append(head);
+  for(const [name,fn] of buckets){
+    const g=group.filter(fn),tr=mk('tr');
+    let avg='—',good='—';
+    if(g.length>=5){
+      avg=(g.reduce((a,e)=>a+e.result,0)/g.length).toFixed(2);
+      const k=g.filter(e=>e.result>=2).length,[lo,hi]=wilson(k,g.length);
+      good=`${Math.round(100*k/g.length)}% (${Math.round(100*lo)}–${Math.round(100*hi)}%)`;
+    }else if(g.length)good='ცოტაა (<5)';
+    [name,String(g.length),avg,good].forEach(t=>tr.append(mk('td',t)));table.append(tr);
+  }
+  const n=group.length;let verdict;
+  if(n<20)verdict=`ჩანაწერები: ${n}/20. დასკვნისთვის ჯერ ადრეა, ცხრილის პროცენტებს ნუ დაეყრდნობი.`;
+  else{
+    const rho=spearman(group.map(e=>[e.score,e.result]));
+    if(rho===null)verdict='კავშირის გამოთვლა ვერ მოხერხდა (ქულები ან შედეგები ერთნაირია).';
+    else{
+      const t=Math.abs(rho)>=1?Infinity:rho*Math.sqrt((n-2)/(1-rho*rho)),sig=Math.abs(t)>2.1;
+      verdict=`Spearman ρ = ${rho.toFixed(2)} (n = ${n}). `+(sig?(rho>0?'დადებითი კავშირი სტატისტიკურად შესამჩნევია: მაღალი ქულის დღეებში შედეგიც ჩვეულებრივ უკეთესია.':'უარყოფითი კავშირი შესამჩნევია: ქულა პროგნოზის საპირისპიროდ მუშაობს, წონების გადახედვაა საჭირო.'):'ამ რაოდენობის ჩანაწერით კავშირი შემთხვევითობისგან ვერ გამოირჩევა.')+' გაითვალისწინე, რომ შედეგზე ისიც მოქმედებს, რომელ დღეებში დადიხარ თევზაობაზე.';
+    }
+  }
+  box.append(table,mk('p',verdict,'muted'));
+  return box;
+}
+function fillDiary(){
+  if(!$('dSp').options.length)$('dSp').replaceChildren(...S.map(s=>new Option(s.name,s.id)));
+  if(!$('dRes').options.length){$('dRes').replaceChildren(...RES.map((t,i)=>new Option(t,String(i))));$('dRes').value='1'}
+  const today=key(dates[0]);
+  $('dDate').max=today;if(!$('dDate').value)$('dDate').value=today;
+  if(editingDiary===null){
+    const prev=$('dLoc').value,locs=allLocs();
+    $('dLoc').replaceChildren(...locs.map(l=>new Option(l.saved?`★ ${l.name}`:l.name,l.id)));
+    $('dLoc').value=locs.some(l=>l.id===prev)?prev:(locs.some(l=>l.id===state.loc)?state.loc:locs[0]?.id||'');
+  }
+  renderDiary();
+}
+function renderDiary(){
+  const d=state.diary,box=$('dStats');
+  $('dAll').textContent=showAllDiary?'მხოლოდ ბოლო 10':'ყველა ჩანაწერის ჩვენება';
+  if(!d.length){box.replaceChildren(mk('p','ჩანაწერები ჯერ არ არის.','muted'));$('dList').replaceChildren();return}
+  const scored=d.filter(e=>typeof e.score==='number');
+  const fc=scored.filter(e=>e.scoreSrc==='forecast'),md=scored.filter(e=>e.scoreSrc!=='forecast');
+  const parts=[];
+  if(fc.length){const avgLead=fc.reduce((a,e)=>a+(e.lead||0),0)/fc.length;parts.push(buildStats(fc,'პროგნოზის შედარება (შენახული პროგნოზი)',`საშუალოდ ${avgLead.toFixed(1)} დღით ადრე გამოშვებული ქულა.`))}
+  if(md.length)parts.push(buildStats(md,'ფორმულის შედარება (იმ დღის რეალური ამინდით)','ეს არ არის პროგნოზის ტესტი: ქულა ითვლება უკვე მომხდარი ამინდით.'));
+  if(!parts.length)parts.push(mk('p','ქულიანი ჩანაწერი ჯერ არ არის.','muted'));
+  parts.push(mk('p',`სულ ჩანაწერი: ${d.length}${d.length-scored.length?`, ქულის გარეშე: ${d.length-scored.length}`:''}.`,'muted'));
+  box.replaceChildren(...parts);
+  const rows=showAllDiary?[...d].reverse():d.slice(-10).reverse();
+  $('dList').replaceChildren(...rows.map(e=>{
+    const row=mk('div',null,'ditem'),extra=[e.bait&&`სატყუარა: ${e.bait}`,e.level&&`დონე: ${e.level}`,e.clarity&&e.clarity,e.note].filter(Boolean).join(' • ');
+    const tag=e.scoreSrc==='forecast'?'პროგნოზი':typeof e.score==='number'?'მოდელი':'';
+    row.append(mk('span',`${e.date} • ${e.locName} • ${e.spName} • ${RES[e.result]} • ქულა ${typeof e.score==='number'?e.score+(tag?` (${tag})`:''):'—'}${extra?' • '+extra:''}`));
+    const act=mk('span');
+    const ed=mk('button','✎');ed.type='button';ed.title='რედაქტირება';ed.setAttribute('aria-label','ჩანაწერის რედაქტირება');
+    ed.addEventListener('click',()=>startEdit(e));
+    const del=mk('button','×','danger');del.type='button';del.title='ჩანაწერის წაშლა';del.setAttribute('aria-label','ჩანაწერის წაშლა');
+    del.addEventListener('click',()=>{state.diary=state.diary.filter(x=>x.id!==e.id);persistDiary();if(editingDiary===e.id)endEdit();renderDiary()});
+    act.append(ed,del);row.append(act);return row;
+  }));
+}
+function startEdit(e){
+  editingDiary=e.id;
+  if(![...$('dLoc').options].some(o=>o.value===e.locId))$('dLoc').append(new Option(`${e.locName} (წაშლილი)`,e.locId));
+  $('dDate').value=e.date;$('dLoc').value=e.locId;$('dSp').value=e.sp;$('dRes').value=String(e.result);
+  $('dBait').value=e.bait||'';$('dLevel').value=e.level||'';$('dClear').value=e.clarity||'';$('dNote').value=e.note||'';
+  $('dAdd').textContent='💾 ცვლილების შენახვა';$('dCancel').hidden=false;
+  $('dStatus').textContent='რედაქტირების რეჟიმი: შეცვალე ველები და შეინახე.';
+}
+function endEdit(){
+  editingDiary=null;
+  $('dAdd').textContent='➕ ჩანაწერის დამატება';$('dCancel').hidden=true;
+  $('dBait').value='';$('dNote').value='';$('dLevel').value='';$('dClear').value='';
+  fillDiary();
+}
+// Score priority: stored forecast (what the app really showed) -> otherwise the day's actual-weather model -> otherwise none.
+async function scoreFor(loc,sp,date){
+  const i=Math.round((Date.parse(date)-Date.parse(key(dates[0])))/DAY);
+  await Promise.all([weatherFor(loc),marineFor(loc),floodFor(loc)]);
+  if(i>=0)snapshotForecast(loc);
+  const snap=state.forecast[loc.id]?.[date];
+  if(snap&&typeof snap.s?.[sp.id]==='number')return {score:snap.s[sp.id],src:'forecast',lead:snap.lead};
+  const w=hourlyAt(loc,i,12);
+  if(w)return {score:calcScore(sp,w,moonInfo(dateOf(i),loc),i,loc,12),src:'model',lead:null};
+  return {score:null,src:null,lead:null};
+}
+async function saveDiary(){
+  const st=$('dStatus'),date=$('dDate').value,editing=state.diary.find(x=>x.id===editingDiary);
+  let loc=allLocs().find(l=>l.id===$('dLoc').value);
+  if(!loc&&editing&&editing.locId===$('dLoc').value)loc={id:editing.locId,name:editing.locName,lat:editing.lat,lon:editing.lon,type:editing.type,pool:S.map(x=>x.id)};
+  const sp=S.find(x=>x.id===$('dSp').value);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!loc||!sp){st.textContent='შეავსე თარიღი, ადგილი და სახეობა.';return}
+  const i=Math.round((Date.parse(date)-Date.parse(key(dates[0])))/DAY);
+  if(!Number.isFinite(i)||i>0){st.textContent='მომავალი თარიღის ჩაწერა შეუძლებელია.';return}
+  const fields={bait:$('dBait').value.trim().slice(0,40),level:$('dLevel').value,clarity:$('dClear').value,note:$('dNote').value.trim().slice(0,120),result:Number($('dRes').value)};
+  const same=!!editing&&editing.date===date&&editing.locId===loc.id&&editing.sp===sp.id;
+  let sc;
+  if(same)sc={score:typeof editing.score==='number'?editing.score:null,src:editing.scoreSrc||(typeof editing.score==='number'?'model':null),lead:editing.lead??null};
+  else{st.textContent='ქულა ითვლება...';sc=await scoreFor(loc,sp,date)}
+  const rec={date,locId:loc.id,locName:loc.name,lat:loc.lat,lon:loc.lon,type:loc.type,sp:sp.id,spName:sp.name,...fields,score:sc.score,scoreSrc:sc.src,lead:sc.lead};
+  if(editing)Object.assign(editing,rec);else state.diary.push({id:'d_'+Date.now(),ts:Date.now(),...rec});
+  persistDiary();
+  if(editing)endEdit();else renderDiary();
+  st.textContent=sc.src==='forecast'?`ჩანაწერი შენახულია. შენახული პროგნოზის ქულა: ${sc.score}/100 (${sc.lead===0?'იმავე დღის პროგნოზი':`გამოშვებული ${sc.lead} დღით ადრე`}).`
+    :sc.src==='model'?`ჩანაწერი შენახულია. ამ თარიღისთვის შენახული პროგნოზი არ არის, ამიტომ ქულა ითვლება იმ დღის რეალური ამინდით: ${sc.score}/100.`
+    :'ჩანაწერი შენახულია, მაგრამ ამ თარიღისთვის მონაცემი არ არის, ამიტომ ქულის გარეშე რჩება (შედარებაში არ მონაწილეობს).';
+}
+$('dAdd').addEventListener('click',saveDiary);
+$('dCancel').addEventListener('click',()=>{endEdit();$('dStatus').textContent='რედაქტირება გაუქმებულია.'});
+$('dAll').addEventListener('click',()=>{showAllDiary=!showAllDiary;renderDiary()});
+$('dExport').addEventListener('click',()=>{
+  try{
+    const blob=new Blob([JSON.stringify(state.diary,null,2)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='fishin-diary.json';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }catch{$('dStatus').textContent='გადმოწერა ვერ მოხერხდა.'}
+});
+
+async function refresh(updateTop=true,force=false){
+  const loc=active();
+  $('status').textContent='მონაცემები იტვირთება...';
+  await Promise.all([weatherFor(loc,force),marineFor(loc,force),floodFor(loc,force)]);
+  snapshotForecast(loc);
+  show();
+  if(updateTop)top3(force);
+}
+
+$('refreshBtn').addEventListener('click',()=>refresh(true,true));
+$('nearby').addEventListener('click',()=>{
+  if(!navigator.geolocation){$('geoStatus').textContent='ამ ბრაუზერში გეოლოკაცია მიუწვდომელია.';return}
+  $('geoStatus').textContent='მდებარეობა განისაზღვრება...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    state.nearbyCenter={lat:pos.coords.latitude,lon:pos.coords.longitude};
+    state.loc='all';
+    $('geoStatus').textContent=`ნაპოვნია ${eligible().length} წყალსატევი 50 კმ-ში.`;
+    fill();refresh();
+  },()=>{$('geoStatus').textContent='მდებარეობა ვერ განისაზღვრა. დაუშვით Location ბრაუზერში.'},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+});
+$('saveGps').addEventListener('click',()=>{
+  if(!$('gpsType').value){$('geoStatus').textContent='ჯერ აირჩიე GPS ადგილის ტიპი.';return;}
+  if(!navigator.geolocation){$('geoStatus').textContent='ამ ბრაუზერში გეოლოკაცია მიუწვდომელია.';return}
+  $('geoStatus').textContent='GPS წერტილი ინახება...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=Number(pos.coords.latitude.toFixed(4)),lon=Number(pos.coords.longitude.toFixed(4));
+    const t=$('gpsType').value;
+    const custom=$('gpsName').value.trim().slice(0,40);$('gpsName').value='';
+    const spot={id:'gps_'+Date.now(),name:custom||`GPS (${lat.toFixed(2)}, ${lon.toFixed(2)})`,type:t,lat,lon,saved:true,pool:S.map(s=>s.id)};
+    state.savedSpots.push(spot);
+    persistSaved(state.savedSpots);
+    state.loc=spot.id;
+    $('geoStatus').textContent='GPS წერტილი შენახულია ბრაუზერში.';
+    renderSaved();fill();refresh();
+  },()=>{$('geoStatus').textContent='GPS წერტილი ვერ შეინახა.'},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+});
+$('applyWater').addEventListener('click',()=>{const raw=$('waterOverride').value.trim(),n=Number(raw);if(!raw||!Number.isFinite(n)||n< -2||n>40){$('waterStatus').textContent='შეიყვანე ტემპერატურა −2-დან 40°C-მდე.';return;}const loc=active(),k=cacheKey(loc);state.waterOverrides.delete(k);const w0=hourlyAt(loc,0,12);if(!w0){$('waterStatus').textContent='ამინდის მონაცემები ჯერ არ ჩატვირთულა.';return;}state.waterOverrides.set(k,{measured:n,delta:n-w0.water,date:key(dates[0])});persistWater();$('waterStatus').textContent=`გაზომილი ${n.toFixed(1)}°C (მოდელი: ${w0.water.toFixed(1)}°C). კორექცია ძალაშია 3 დღე და თანდათან მცირდება.`;show();top3();});
+$('clearWater').addEventListener('click',()=>{state.waterOverrides.delete(cacheKey(active()));persistWater();$('waterOverride').value='';$('waterStatus').textContent='დაბრუნებულია შეფასებითი ტემპერატურა.';show();top3();});
+$('allLocations').addEventListener('click',()=>{state.nearbyCenter=null;$('geoStatus').textContent='ნაჩვენებია ყველა ლოკაცია.';fill();refresh()});
+$('type').addEventListener('change',e=>{state.type=e.target.value;fill();refresh()});
+$('location').addEventListener('change',e=>{state.loc=e.target.value;refresh()});
+$('species').addEventListener('change',e=>{state.sp=e.target.value;show();top3()});
+$('date').addEventListener('change',e=>{state.day=clamp(Number(e.target.value)||0,0,15);show();top3()});
+$('reset').addEventListener('click',()=>{
+  state.type='all';state.loc='all';state.sp='all';state.day=0;state.nearbyCenter=null;
+  $('geoStatus').textContent='ნაჩვენებია ყველა ლოკაცია.';$('type').value='all';
+  fill();refresh();
+});
+
+renderSaved();
+fill();
+refresh();
+})();
+</script>
+</body>
+</html>
